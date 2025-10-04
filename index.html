@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Từ Khóa Bí Mật Của Bạn</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #2c3e50;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+        }
+        .container {
+            padding: 40px;
+            background-color: #34495e;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        #word-display {
+            font-size: 4em;
+            font-weight: bold;
+            color: #f1c40f;
+            padding: 20px;
+            border: 3px dashed #f39c12;
+            border-radius: 10px;
+            min-width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Từ khóa bí mật của bạn là:</h1>
+        <div id="word-display">...</div>
+    </div>
+
+    <script>
+        // --- BẠN CHỈ CẦN CHỈNH SỬA Ở ĐÂY ---
+
+        // 1. Điền 2 từ khóa của bạn
+        const commonWord = "Chubby";
+        const impostorWord = "Béo";
+
+        // 2. Cài đặt tỉ lệ Kẻ Lạc Loài. 
+        // Ví dụ: 1/5 = 0.2. Nghĩa là 20% cơ hội.
+        // 1/10 = 0.1 (10% cơ hội)
+        // 1/4 = 0.25 (25% cơ hội)
+        const impostorRatio = 0.2;
+
+        // --- HẾT PHẦN CHỈNH SỬA ---
+
+
+        // Mã tự động quyết định vai trò dựa trên tỉ lệ
+        let assignedWord;
+        
+        // Math.random() tạo ra một số ngẫu nhiên từ 0 đến 1.
+        // Nếu số đó nhỏ hơn tỉ lệ bạn đặt, người chơi sẽ là Kẻ Lạc Loài.
+        if (Math.random() < impostorRatio) {
+            assignedWord = impostorWord;
+        } else {
+            assignedWord = commonWord;
+        }
+
+        // Hiển thị từ đó ra màn hình
+        document.getElementById('word-display').innerText = assignedWord;
+    </script>
+
+</body>
+</html>
